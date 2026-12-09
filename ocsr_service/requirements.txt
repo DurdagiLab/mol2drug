@@ -1,0 +1,31 @@
+# Service layer (tested in the authoring sandbox)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pillow>=10.4.0
+numpy
+rdkit>=2024.3.1
+
+# Model layer (NOT installed or run in the authoring sandbox). Pin to the torch / Python versions
+# the MolScribe and MolNexTR projects document; resolve any numpy/torch conflicts in your own
+# environment.
+torch
+huggingface_hub
+
+# Two engines read every image and their answers are compared (see app/consensus.py). They are
+# installable side by side because they pin the SAME versions of the three packages that would
+# otherwise collide: timm==0.4.12, albumentations==1.1.0 and OpenNMT-py==2.2.0. That is why there
+# is one container here and not two. DECIMER, the planned third engine, does NOT share them and
+# must get its own container.
+MolScribe
+# Pinned to a commit: the project publishes no versioned release, and a model's weights and its
+# code have to move together or the checkpoint silently stops matching the architecture.
+MolNexTR @ git+https://github.com/CYF2000127/MolNexTR@6f6502b4ed9733dba8b1ee45d2da474576683194
+# MolNexTR's own install_requires names pyonmttok==1.37.1 and pytorch-lightning; neither is
+# imported on the inference path, and both are left out rather than pinned for nothing. It also
+# names opencv-python, which opencv-python-headless satisfies (same `cv2`, no GUI libraries) and
+# which is the right choice on a server.
+opencv-python-headless
+matplotlib
+pystow
+pandas

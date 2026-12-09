@@ -1,0 +1,18 @@
+# CPU-only stack (works on Linux and macOS, but no MPS). Untested in the authoring sandbox.
+# On an M2 Max, prefer: run ocsr_service natively (run_mac.sh) and point the API at
+#   OCSR_SERVICE_URL=http://host.docker.internal:9000/ocsr
+services:
+  ocsr:
+    build: ./ocsr_service
+    volumes: ["models:/models"]
+    expose: ["9000"]
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      OCSR_SERVICE_URL: http://ocsr:9000/ocsr
+      OCSR_TIMEOUT_SECONDS: "180"  # two engines, sequentially, on CPU
+    ports: ["8000:8000"]
+    depends_on: [ocsr]
+volumes:
+  models:
