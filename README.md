@@ -1,5 +1,5 @@
 # Mol2Drug
-
+(The model is still under development.)
 **Resuming work, or new to the project? Read [HANDOVER.md](HANDOVER.md) first** — setup,
 how to run, current state, decisions taken, and the complete TODO list.
 
